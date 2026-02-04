@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey You 🙂</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,#ff4d6d,#ff8fa3);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  overflow:hidden;
+}
+
+/* floating hearts */
+.flying-hearts{position:fixed;inset:0;pointer-events:none;}
+.heart-fly{
+  position:absolute;bottom:-20px;font-size:18px;
+  animation:fly 6s linear infinite;opacity:.7;
+}
+@keyframes fly{to{transform:translateY(-110vh);opacity:0;}}
+
+/* pages */
+.page{
+  display:none;
+  width:92%;max-width:420px;
+  background:rgba(255,255,255,.15);
+  padding:28px;
+  border-radius:20px;
+  text-align:center;
+  backdrop-filter:blur(10px);
+}
+.page.active{display:block;}
+
+h1{margin-bottom:12px;}
+p{margin-bottom:12px;line-height:1.4;}
+
+button{
+  padding:12px 26px;border:none;border-radius:30px;
+  cursor:pointer;font-size:16px;transition:.2s;
+}
+#yes{background:white;color:#ff4d6d;font-weight:bold;}
+#no{background:#ff1e4d;color:white;position:absolute;}
+
+.buttons{position:relative;height:120px;}
+
+.gif{
+  width:150px;height:150px;
+  border-radius:12px;border:2px solid white;
+  margin:10px auto;
+}
+
+/* gallery */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+.gallery img{
+  width:100%;height:110px;
+  object-fit:cover;border-radius:10px;
+  cursor:pointer;
+}
+
+/* zoom */
+#zoom{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.85);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:10;
+}
+#zoom img{
+  max-width:90%;
+  max-height:90%;
+  border-radius:14px;
+}
+
+.heart{font-size:36px;animation:pulse 1s infinite;}
+@keyframes pulse{50%{transform:scale(1.2);}}
+</style>
+</head>
+
+<body>
+
+<div class="flying-hearts" id="hearts"></div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <div class="heart">🙂</div>
+  <h1>Quick question</h1>
+  <p>Main thoda sa curious ho gaya…</p>
+  <p>Is it okay agar thoda sa flirt kar loon? 😅</p>
+
+  <div class="buttons">
+    <button id="yes">Hmm okay 😌</button>
+    <button id="no">Nahi 😐</button>
+  </div>
+
+  <img class="gif" src="https://media.giphy.com/media/3o7aD2saalBwwftBIY/giphy.gif">
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h1>Cool 😄</h1>
+  <p>Relax, zyada serious nahi hoon.</p>
+  <p>Bas thoda sa charm test 😏</p>
+  <img class="gif" src="https://media.giphy.com/media/l0MYEqEzwMWFCg8rm/giphy.gif">
+  <button onclick="nextPage(3)">Next ➜</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h1>Honestly…</h1>
+  <p>Tum interesting ho.</p>
+  <p>Not loud. Not extra.</p>
+  <p>Bas… naturally.</p>
+  <button onclick="nextPage(4)">Okay ➜</button>
+</div>
+
+<!-- PAGE 4 RANDOM IMAGES -->
+<div class="page" id="page4">
+  <h1>Random Vibes ✨</h1>
+  <p>Just calm energy.</p>
+
+  <div class="gallery">
+    <img src="https://source.unsplash.com/300x300/?aesthetic">
+    <img src="https://source.unsplash.com/301x300/?coffee">
+    <img src="https://source.unsplash.com/302x300/?sunset">
+    <img src="https://source.unsplash.com/303x300/?music">
+    <img src="https://source.unsplash.com/304x300/?night">
+    <img src="https://source.unsplash.com/305x300/?city">
+  </div>
+
+  <button onclick="nextPage(5)">Next ➜</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+  <h1>Last line 🙂</h1>
+  <p>Main impress karne nahi aaya.</p>
+  <p>Bas ye kehne…</p>
+  <p><b>Tumse baat karna interesting lagta.</b></p>
+  <button onclick="nextPage(6)">Okay ➜</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="page6">
+  <div class="heart">🤍</div>
+  <h1>No pressure.</h1>
+  <p>Smile aayi to enough hai.</p>
+  <p>Nahi aayi… bhi fine 😄</p>
+  <img class="gif" src="https://media.giphy.com/media/26AHONQ79FdWZhAI0/giphy.gif">
+</div>
+
+<!-- ZOOM -->
+<div id="zoom" onclick="this.style.display='none'">
+  <img id="zoomImg">
+</div>
+
+<script>
+/* hearts */
+const hearts=document.getElementById("hearts");
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart-fly";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  hearts.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},400);
+
+/* page switch */
+document.getElementById("yes").onclick=()=>nextPage(2);
+function nextPage(n){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("page"+n).classList.add("active");
+}
+
+/* no button */
+const no=document.getElementById("no");
+const yes=document.getElementById("yes");
+no.addEventListener("click",()=>{
+  no.style.transform="scale(.8)";
+  yes.style.transform="scale(1.2)";
+  no.style.left=Math.random()*120+"px";
+  no.style.top=Math.random()*60+"px";
+});
+
+/* zoom */
+document.querySelectorAll(".gallery img").forEach(img=>{
+  img.onclick=()=>{
+    document.getElementById("zoomImg").src=img.src;
+    document.getElementById("zoom").style.display="flex";
+  };
+});
+</script>
+
+</body>
+</html>
